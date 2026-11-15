@@ -24,7 +24,7 @@
 
 ---
 
-### Python Basics
+### 파이썬 기초
 - [Python Basics 이론](./Theory/01PythonBasics.md)
     - [01Example](./M01PythonBasics/01Example.ipynb)
     - [02Example](./M01PythonBasics/02Example.ipynb)
@@ -33,7 +33,7 @@
     - [Problems 02Answer](./M01PythonBasics/Problems/02Answer.ipynb)
     - [Problems 02Problem](./M01PythonBasics/Problems/02Problem.ipynb)
 
-### Numpy Pandas
+### Numpy와 Pandas
 - [Numpy Pandas 이론](./Theory/02NumpyPandas.md)
     - [01](./M02NumpyBasics/01.ipynb)
     - [01Numpy](./M02NumpyPandas/01Numpy.ipynb)
@@ -41,10 +41,10 @@
     - [02](./M03PandasBasics/02.ipynb)
     - [Problems 01](./M03PandasBasics/Problems/01.ipynb)
 
-### Ml Overview
+### 머신러닝 개요
 - [Ml Overview 이론](./Theory/03MlOverview.md)
 
-### Binary Class
+### 이진 분류
 - [Binary Class 이론](./Theory/04BinaryClass.md)
     - [Examples 01](./M04MachineLearning/Ch01Supervised/C01BinaryClass/Examples/01.ipynb)
     - [Examples 01Model](./M04MachineLearning/Ch01Supervised/C01BinaryClass/Examples/01Model.ipynb)
@@ -57,7 +57,7 @@
     - [Problems 02Problem](./M04MachineLearning/Ch01Supervised/C01BinaryClass/Problems/02Problem.ipynb)
     - [Sample](./M04MachineLearning/Ch01Supervised/C01BinaryClass/Sample.ipynb)
 
-### Multi Class
+### 다중 분류
 - [Multi Class 이론](./Theory/05MultiClass.md)
     - [Examples 01](./M04MachineLearning/Ch01Supervised/C02MultiClass/Examples/01.ipynb)
     - [Level1](./M04MachineLearning/Ch01Supervised/C02MultiClass/Level1.ipynb)
@@ -65,7 +65,7 @@
     - [Level3](./M04MachineLearning/Ch01Supervised/C02MultiClass/Level3.ipynb)
     - [Sample](./M04MachineLearning/Ch01Supervised/C02MultiClass/Sample.ipynb)
 
-### Linear Regression
+### 선형 회귀
 - [Linear Regression 이론](./Theory/06LinearRegression.md)
     - [Examples 01Basic](./M04MachineLearning/Ch01Supervised/C03LinearRegression/Examples/01Basic.ipynb)
     - [Examples 01RERE](./M04MachineLearning/Ch01Supervised/C03LinearRegression/Examples/01RERE.ipynb)
@@ -74,7 +74,7 @@
     - [Level3](./M04MachineLearning/Ch01Supervised/C03LinearRegression/Level3.ipynb)
     - [Sample](./M04MachineLearning/Ch01Supervised/C03LinearRegression/Sample.ipynb)
 
-### Logistic Regression
+### 로지스틱 회귀
 - [Logistic Regression 이론](./Theory/07LogisticRegression.md)
     - [Examples 01](./M04MachineLearning/Ch01Supervised/C04LogisticRegression/Examples/01.ipynb)
     - [Level1](./M04MachineLearning/Ch01Supervised/C04LogisticRegression/Level1.ipynb)
@@ -84,7 +84,7 @@
     - [Problems Problem](./M04MachineLearning/Ch01Supervised/C04LogisticRegression/Problems/Problem.ipynb)
     - [Sample](./M04MachineLearning/Ch01Supervised/C04LogisticRegression/Sample.ipynb)
 
-### Tuning
+### 성능 개선
 - [Tuning 이론](./Theory/08Tuning.md)
     - [Examples 01](./M04MachineLearning/Ch01Supervised/C05Tuning/Examples/01.ipynb)
     - [Level1](./M04MachineLearning/Ch01Supervised/C05Tuning/Level1.ipynb)
@@ -93,7 +93,7 @@
     - [Problems Answer](./M04MachineLearning/Ch01Supervised/C05Tuning/Problems/Answer.ipynb)
     - [Sample](./M04MachineLearning/Ch01Supervised/C05Tuning/Sample.ipynb)
 
-### Clustering
+### 군집화
 - [Clustering 이론](./Theory/09Clustering.md)
     - [01](./M04MachineLearning/Ch02Unsupervised/C01Clustering/01.ipynb)
     - [Archive2025 00](./M04MachineLearning/Ch02Unsupervised/C01Clustering/Archive2025/00.ipynb)
@@ -105,7 +105,7 @@
     - [Level3](./M04MachineLearning/Ch02Unsupervised/C01Clustering/Level3.ipynb)
     - [Sample](./M04MachineLearning/Ch02Unsupervised/C01Clustering/Sample.ipynb)
 
-### Dim Reduction
+### 차원 축소
 - [Dim Reduction 이론](./Theory/10DimReduction.md)
     - [01](./M04MachineLearning/Ch02Unsupervised/C02DimReduction/01.ipynb)
     - [Archive2025 00](./M04MachineLearning/Ch02Unsupervised/C02DimReduction/Archive2025/00.ipynb)
@@ -117,7 +117,7 @@
     - [Level3](./M04MachineLearning/Ch02Unsupervised/C02DimReduction/Level3.ipynb)
     - [Sample](./M04MachineLearning/Ch02Unsupervised/C02DimReduction/Sample.ipynb)
 
-### Association
+### 연관 규칙
 - [Association 이론](./Theory/11Association.md)
     - [01LEVEL](./M04MachineLearning/Ch02Unsupervised/C03Association/01LEVEL.ipynb)
     - [01Sample](./M04MachineLearning/Ch02Unsupervised/C03Association/01Sample.ipynb)
@@ -132,7 +132,7 @@
     - [Level3](./M04MachineLearning/Ch02Unsupervised/C03Association/Level3.ipynb)
     - [Sample](./M04MachineLearning/Ch02Unsupervised/C03Association/Sample.ipynb)
 
-### Anomaly
+### 이상치 탐지
 - [Anomaly 이론](./Theory/12Anomaly.md)
     - [Archive2025 00](./M04MachineLearning/Ch02Unsupervised/C04Anomaly/Archive2025/00.ipynb)
     - [Archive2025 01](./M04MachineLearning/Ch02Unsupervised/C04Anomaly/Archive2025/01.ipynb)
@@ -144,7 +144,7 @@
     - [Sample1ForestIsolation](./M04MachineLearning/Ch02Unsupervised/C04Anomaly/Sample1ForestIsolation.ipynb)
     - [Sample2Quartile](./M04MachineLearning/Ch02Unsupervised/C04Anomaly/Sample2Quartile.ipynb)
 
-### Visualization
+### 시각화
 - [Visualization 이론](./Theory/13Visualization.md)
     - [Archive2025 01](./M04MachineLearning/Ch03Visualization/Archive2025/01.ipynb)
     - [Archive2025 02](./M04MachineLearning/Ch03Visualization/Archive2025/02.ipynb)
@@ -154,7 +154,7 @@
     - [Level3](./M04MachineLearning/Ch03Visualization/Level3.ipynb)
     - [Sample](./M04MachineLearning/Ch03Visualization/Sample.ipynb)
 
-### Streamlit
+### Streamlit으로 화면 만들기
 - [Streamlit 이론](./Theory/14Streamlit.md)
     - [시작 앱](./S01StreamlitInit/app.py)
     - [compose 파일](./S01StreamlitInit/docker-compose.yml)
@@ -164,7 +164,7 @@
     - [소득 예측 앱](./S03StreamlitModel/app.py)
     - [저장한 모델](./S03StreamlitModel/model.pkl)
 
-### Chatbot
+### Ollama 챗봇 만들기
 - [Chatbot 이론](./Theory/15Chatbot.md)
     - [Swagger 데모 컨트롤러](./B01SwaggerInit/src/main/java/com/example/demo/controller/SwaggerDemoController.java)
     - [문서 연동 화면 스크립트](./B02SwaggerDoc/src/main/resources/static/js/doc-chat.js)
@@ -182,7 +182,7 @@
     - [검색 서비스](./B05MedicalChatbot/src/main/java/com/example/demo/medical/MedicalSearchService.java)
     - [컨트롤러](./B05MedicalChatbot/src/main/java/com/example/demo/medical/MedicalChatController.java)
 
-### Yolo
+### YOLO로 객체 탐지
 - [Yolo 이론](./Theory/16Yolo.md)
     - [Y01 main.py](./Y01FastApiOpenCv/main.py)
     - [샘플 영상](./Y01FastApiOpenCv/example.avi)
@@ -195,7 +195,7 @@
     - [compose 파일](./Y05SegmentationDetection/docker-compose.yml)
     - [requirements](./Y05SegmentationDetection/requirements.txt)
 
-### Deep Learning
+### 딥러닝, CNN, RNN
 - [Deep Learning 이론](./Theory/17DeepLearning.md)
     - [compose 파일](./docker-compose.yml)
     - [requirements](./requirements.txt)
