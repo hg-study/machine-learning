@@ -1,0 +1,16 @@
+services:
+  streamlit:
+    image: python:3.10-slim        # 파이썬 3.10 가벼운 이미지 사용
+    working_dir: /app                # 컨테이너 안 작업 폴더
+    ports:
+      - "8601:8501"              # 브라우저 8601 → 컨테이너 8501
+    volumes:
+      - ./:/app                      # 내 폴더를 컨테이너에 연결(저장 시 즉시 반영)
+      - ./requirements.txt:/tmp/requirements.txt
+    environment:
+      - STREAMLIT_SERVER_FILE_WATCHER_TYPE=poll   # 도커에서 변경 감지 안정화
+      - STREAMLIT_SERVER_RUN_ON_SAVE=true          # 저장하면 자동 새로고침
+    command: >
+      bash -lc "pip install --no-cache-dir -r /tmp/requirements.txt &&
+                streamlit run app.py
+                --server.port=8501 --server.address=0.0.0.0"
