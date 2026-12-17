@@ -10,13 +10,22 @@
 
 ### Numpy
 
-> Numpy는 숫자 배열(`ndarray`)을 빠르게 계산하는 라이브러리이다. 리스트와 달리 모든 요소의 타입이 같고, 반복문 없이 배열 전체에 연산을 적용한다(벡터화). `shape`는 모양, `reshape`로 모양을 바꾸고, 슬라이싱과 불리언 인덱싱 `a[a > 3]`으로 요소를 고른다. `np.mean`, `np.sum` 같은 집계 함수는 `axis`로 방향(0 열, 1 행)을 정한다.
+> Numpy는 숫자 배열(`ndarray`)을 계산하는 라이브러리다.
+
+| 기능 | 사용 |
+| --- | --- |
+| 벡터화 | 반복문 없이 배열 전체 연산 |
+| 모양 | `shape`, `reshape` |
+| 선택 | 슬라이싱, `a[a > 3]` |
+| 집계 | `np.mean`, `np.sum`, `axis`(0 열, 1 행) |
 
 ---
 
 ### Pandas
 
-> Pandas는 표 형태 데이터를 다루는 라이브러리이다. 1차원은 `Series`, 2차원 표는 `DataFrame`이다. `pd.read_csv("train.csv")`로 파일을 읽고 `head()`, `info()`, `describe()`로 구조와 통계를 확인한다.
+> Pandas는 표 데이터를 다루며 1차원은 `Series`, 2차원은 `DataFrame`이다.
+
+`pd.read_csv("train.csv")`로 읽고 `head()`, `info()`, `describe()`로 확인한다.
 
 ---
 
