@@ -12,13 +12,19 @@
 
 ### Streamlit이란
 
-> Streamlit은 파이썬 코드만으로 데이터 앱 화면을 만드는 라이브러리이다. HTML, JavaScript 없이 `st.title`, `st.slider` 같은 함수를 호출하면 화면 요소가 위에서 아래로 만들어진다. 위젯의 값이 바뀌면 파일 전체가 처음부터 다시 실행되며(리런), 위젯 함수가 현재 값을 돌려준다.
+> Streamlit은 파이썬만으로 데이터 앱 화면을 만드는 라이브러리다.
+
+`st.title`, `st.slider`가 위에서부터 화면이 되며, 값이 바뀌면 파일 전체가 다시 실행된다(리런).
 
 ---
 
 ### 실행 환경
 
-> `streamlit run app.py`로 실행한다(기본 포트 8501). 이 저장소는 파이썬 이미지에 폴더를 연결하고 `requirements.txt`로 라이브러리를 설치한 뒤 Streamlit을 실행하는 Docker Compose 파일을 함께 두었다. 저장하면 자동으로 새로고침되도록 파일 변경 감지를 `poll` 방식으로 지정한다. `pages` 폴더에 파일을 두면 다중 페이지 앱이 된다.
+> `streamlit run app.py`로 실행한다(포트 8501).
+
+- Docker Compose 파일 포함
+- 파일 변경 감지는 `poll`
+- `pages` 폴더로 다중 페이지
 
 <br>
 
@@ -44,13 +50,15 @@
 
 ### 상태와 폼
 
-> 리런마다 일반 변수는 초기화되므로 값을 기억하려면 `st.session_state`를 쓴다. 입력할 때마다 리런되는 것을 막고 제출 버튼을 눌러야 한 번에 처리하려면 `st.form`으로 감싼다.
+> 리런해도 남길 값은 `st.session_state`에, 제출할 때만 처리하려면 `st.form`을 쓴다.
 
 ---
 
 ### 모델 연결
 
-> 학습한 모델을 `joblib`로 저장해 두고 앱에서 불러와 예측한다. 모델 로딩은 `@st.cache_resource`로 한 번만 하게 해 리런마다 파일을 다시 읽지 않는다. 입력 값은 학습할 때와 같은 열 이름과 순서의 DataFrame으로 만들어 `predict`, `predict_proba`에 넘기고 확률을 막대 차트로 보여 준다.
+> `joblib` 모델을 `@st.cache_resource`로 한 번만 읽는다.
+
+입력은 학습 때와 같은 열의 DataFrame으로 만들고 확률은 막대 차트로 보여 준다.
 
 <br>
 

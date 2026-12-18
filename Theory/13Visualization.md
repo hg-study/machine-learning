@@ -11,19 +11,25 @@
 
 ### 시각화 목적
 
-> 숫자 표만으로는 보기 어려운 분포, 관계, 추세를 그래프로 확인한다. 분석 초기에는 데이터의 상태를 파악하고(탐색), 마지막에는 결과를 전달하는 데 쓴다.
+> 시각화는 분포, 관계, 추세를 그래프로 확인하는 것이다.
 
 ---
 
 ### Matplotlib
 
-> 파이썬의 기본 그래프 라이브러리이다. `plt.plot`, `plt.bar`, `plt.hist`, `plt.scatter`로 그리고 `plt.title`, `plt.xlabel`, `plt.legend`로 설명을 붙인다. 한글을 쓰려면 한글 글꼴을 지정하고 `axes.unicode_minus`를 `False`로 해야 글자와 음수 부호가 깨지지 않는다. 여러 그래프는 `fig, axes = plt.subplots(행, 열)`로 배치한다.
+> Matplotlib은 파이썬 기본 그래프 라이브러리다.
+
+- `plot`, `bar`, `hist`, `scatter`와 `title`, `xlabel`, `legend`
+- 한글은 글꼴 지정, `axes.unicode_minus = False`
+- 여러 그래프는 `plt.subplots(행, 열)`
 
 ---
 
 ### Seaborn
 
-> Matplotlib 위에서 통계 그래프를 쉽게 그리는 라이브러리이다. DataFrame과 열 이름을 바로 넘긴다(`sns.histplot(data=df, x="age", hue="sex")`). `heatmap`으로 상관계수 행렬을, `pairplot`으로 변수 쌍의 관계를 한눈에 본다.
+> Seaborn은 DataFrame과 열 이름으로 통계 그래프를 그린다.
+
+`histplot(data=df, x="age", hue="sex")`, 상관계수는 `heatmap`, 변수 쌍은 `pairplot`이다.
 
 ---
 
