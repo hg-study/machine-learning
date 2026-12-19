@@ -14,7 +14,7 @@
 
 ### 챗봇 구성
 
-> 이 챗봇은 스프링 부트 서버가 사용자의 질문을 받아 로컬에서 실행 중인 LLM(Ollama)에 전달하고, 응답을 화면에 돌려주는 구조이다. 외부 유료 API 없이 내 컴퓨터(또는 컨테이너)에서 모델을 돌린다는 점이 특징이다.
+> Spring Boot가 질문을 로컬 LLM(Ollama)에 보내고 답을 화면에 돌려주는 챗봇이다.
 
 <br>
 
@@ -37,7 +37,9 @@
 
 ### Swagger 문서화
 
-> Swagger(OpenAPI)는 REST API를 자동으로 문서화하고 브라우저에서 호출해 볼 수 있게 해 주는 도구이다. `springdoc-openapi-starter-webmvc-ui` 의존성을 추가하면 `/swagger-ui/index.html`에서 화면을, `/v3/api-docs`에서 JSON 명세를 얻는다. 컨트롤러에 `@Tag`, `@Operation`, `@ApiResponse`, `@Parameter`, `@Schema` 같은 애너테이션으로 설명을 붙인다.
+> Swagger는 REST API를 문서화하고 화면에서 호출하는 도구다.
+
+`springdoc-openapi-starter-webmvc-ui`를 추가하면 `/swagger-ui/index.html`, `/v3/api-docs`가 열리며 `@Tag`, `@Operation`으로 설명을 붙인다.
 
 <br>
 
@@ -47,7 +49,11 @@
 
 ### Ollama 서버
 
-> Ollama는 오픈소스 LLM을 로컬에서 내려받아 실행하고 HTTP API(기본 포트 11434)로 제공하는 도구이다. `ollama pull 모델명`으로 모델을 받고 `ollama serve`로 서버를 띄운다. 이 저장소는 `ollama/ollama` 이미지를 기반으로 `start.sh`가 서버를 백그라운드로 띄운 뒤 환경변수에 지정한 모델(`gemma2:2b`)을 자동으로 내려받게 했다. 모델 파일은 볼륨에 보관해 컨테이너를 다시 만들어도 재다운로드하지 않는다.
+> Ollama는 LLM을 로컬에서 실행해 HTTP API(포트 11434)로 제공한다.
+
+- `ollama pull 모델명`, `ollama serve`
+- `start.sh`가 서버를 띄우고 `gemma2:2b`를 받음
+- 모델 파일은 볼륨에 보관
 
 <br>
 
@@ -66,7 +72,9 @@
 
 ### Spring AI 연동
 
-> Spring AI는 LLM 호출을 스프링 방식으로 추상화한 라이브러리이다. `spring-ai-ollama-spring-boot-starter`를 추가하고 `application.properties`에 서버 주소와 모델, 생성 옵션을 적으면 `ChatModel`이 빈으로 주입된다. 컨트롤러는 프롬프트를 만들어 `chatModel.call(...)`로 응답을 받는다.
+> Spring AI는 LLM 호출을 스프링 방식으로 감싼 라이브러리다.
+
+`spring-ai-ollama-spring-boot-starter`와 설정을 넣으면 `ChatModel`이 주입되고 `call()`로 응답을 받는다.
 
 <br>
 
@@ -86,7 +94,11 @@
 
 ### 문서 기반 답변
 
-> 작은 모델은 모르는 내용을 지어내기 쉬워서, 답변에 필요한 문서를 먼저 찾아 프롬프트에 함께 넣어 주는 방식(검색 증강 생성, RAG)을 쓴다. 이 챗봇은 서버 자신의 OpenAPI 명세(`/v3/api-docs`)를 주기적으로 읽어 색인하고, 질문과 관련된 API 요약만 컨텍스트로 넣는다. 응답에 언급된 경로가 실제 문서에 있는지 검증하고, 중복 줄을 제거하고, 관련 Swagger 링크를 붙인다. 세션별 대화 기록은 일정 주기로 정리한다.
+> RAG는 필요한 문서를 먼저 찾아 프롬프트에 함께 넣는 방식이다.
+
+- 서버의 `/v3/api-docs`를 색인해 관련 API만 넣음
+- 답의 경로를 확인하고 중복 줄 제거, Swagger 링크 추가
+- 대화 기록은 주기적으로 정리
 
 <br>
 
@@ -96,7 +108,9 @@
 
 ### 임베딩과 벡터 검색
 
-> 임베딩은 문장을 숫자 벡터로 바꾼 것이다. 뜻이 비슷한 문장은 벡터 방향이 가깝다. 질문과 문서를 같은 모델로 임베딩한 뒤 코사인 유사도가 높은 문서를 찾으면 단어가 달라도 의미가 비슷한 문서를 찾을 수 있다. 문서 임베딩은 매번 계산하면 느리므로 파일(`medical-embeddings.json`)에 캐시한다.
+> 임베딩은 문장을 벡터로 바꾼 것이며 뜻이 비슷하면 방향이 가깝다.
+
+코사인 유사도가 높은 문서를 찾고, 문서 임베딩은 `medical-embeddings.json`에 캐시한다.
 
 <br>
 
@@ -112,7 +126,9 @@
 
 ### 의료 챗봇
 
-> 의료 지식 문서(`medical-data`)를 읽어 문서 단위로 임베딩하고, 질문과 가장 가까운 문서를 찾아 근거로 답하는 챗봇이다. 의료 분야는 틀린 답의 위험이 크므로 안전 장치를 둔다. 진단이나 처방을 요구하는 질문은 막고 의료진 상담을 안내하며, 근거 문서가 없으면 모른다고 답하게 한다.
+> 의료 챗봇은 `medical-data`에서 가장 가까운 문서를 근거로 답한다.
+
+진단과 처방 질문은 막고 상담을 안내하며, 근거가 없으면 모른다고 답한다.
 
 <br>
 
